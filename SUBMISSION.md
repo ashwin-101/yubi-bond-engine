@@ -2,6 +2,7 @@
 
 **Candidate Name:** Ashwin Singh Slathia  
 **Institution & Roll Identifier:** Vellore Institute of Technology, Chennai - 23BPS1184
+**Selected Problem:** Problem 1 – High-Precision Bond Pricing Engine
 **GitHub Repository Link:** https://github.com/ashwin-101/yubi-bond-engine.git
 **Target Commit Hash:** 2ad31057f9d020905a862d1896ad2ce4e1f1eaca
 
@@ -33,6 +34,3 @@ The implementation was verified with a clean Maven package, eight passing automa
 
 The solution prioritises auditable vanilla-bond pricing and deterministic execution. Fractional exponentiation is a documented `StrictMath.pow` boundary after BigDecimal cash-flow arithmetic. The architecture keeps the pricing hot path free of persistence concerns and supports later market-data and persistence adapters without changing financial calculations.
 
-## 8. AI Assistance Audit Log
-
-Codex and ChatGPT assisted design, implementation, and documentation. A genuine defect was caught during review: the original 30/360 US logic only adjusted a 31st end date when the original start day was 30/31. It was corrected to first normalise start day 31 to 30, then apply the end-date rule against that normalised value. This is covered by the day-count regression suite.
