@@ -51,6 +51,14 @@ docker build -t yubi-bond-engine .
 docker run --rm -p 8080:8080 yubi-bond-engine
 ```
 
+## Project made by
+
+**Name:** Ashwin Singh Slathia
+
+**Reg Number:** 23BPS1184
+
+**College:** Vellore Institute of Technology, Chennai
+
 ## Architecture
 
 `controller` owns HTTP; `dto` owns boundary input; `cashflow`, `daycount`, `pricing`, `risk`, and `demand` are framework-independent calculation modules. This separation keeps financial calculations deterministic and independently testable while allowing future market-data and persistence adapters without changing the pricing engine.
