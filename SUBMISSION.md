@@ -3,7 +3,7 @@
 **Candidate Name:** Ashwin Singh Slathia  
 **Institution & Roll Identifier:** Vellore Institute of Technology, Chennai - 23BPS1184
 **GitHub Repository Link:** https://github.com/ashwin-101/yubi-bond-engine.git
-**Target Commit Hash:** [PLACEHOLDER]
+**Target Commit Hash:** 2ad31057f9d020905a862d1896ad2ce4e1f1eaca
 
 ## 1. Problem Definition
 
