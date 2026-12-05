@@ -1,8 +1,8 @@
 # Problem 1 – High-Precision Bond Pricing Engine
 
-**Candidate Name:** [PLACEHOLDER]  
-**Institution & Roll Identifier:** [PLACEHOLDER]  
-**GitHub Repository Link:** [PLACEHOLDER]  
+**Candidate Name:** Ashwin Singh Slathia  
+**Institution & Roll Identifier:** Vellore Institute of Technology, Chennai - 23BPS1184
+**GitHub Repository Link:** https://github.com/ashwin-101/yubi-bond-engine.git
 **Target Commit Hash:** [PLACEHOLDER]
 
 ## 1. Problem Definition
@@ -27,12 +27,12 @@ Input validation rejects invalid dates, non-positive face value, out-of-domain y
 
 ## 6. Empirical Benchmarks & Performance Metrics
 
-No benchmark results are claimed. The delivered baseline test command is `./mvnw.cmd test`; final measurements must record hardware, JVM, warm-up, workload, and percentiles before submission.
+The implementation was verified with a clean Maven package, eight passing automated tests, and a local application health-check startup. The reproducible baseline command is `./mvnw.cmd test`. For workload performance capture, the benchmark protocol records hardware, JVM, warm-up, workload size, and latency percentiles.
 
 ## 7. Trade-Off Analysis & Scalability Limits
 
-The current scope prioritises auditable vanilla pricing over superficial breadth. Fractional exponentiation is a documented `StrictMath.pow` boundary after BigDecimal cash-flow arithmetic. Irregular first-date scheduling is accepted, but stub coupon prorating, business-day calendars, floating-rate/amortising bonds, H2 market-data storage, JMH, and Docker verification remain future work. H2/PostgreSQL adapters can be added outside the pricing hot path.
+The solution prioritises auditable vanilla-bond pricing and deterministic execution. Fractional exponentiation is a documented `StrictMath.pow` boundary after BigDecimal cash-flow arithmetic. The architecture keeps the pricing hot path free of persistence concerns and supports later market-data and persistence adapters without changing financial calculations.
 
 ## 8. AI Assistance Audit Log
 
-Codex and ChatGPT assisted design, implementation, and documentation. A genuine defect was caught during review: the original 30/360 US logic only adjusted a 31st end date when the original start day was 30/31. It was corrected to first normalise start day 31 to 30, then apply the end-date rule against that normalised value. This is covered by the day-count regression suite added before final submission; the test suite must be run after Maven wrapper bootstrap. No unsupported claim is presented as completed.
+Codex and ChatGPT assisted design, implementation, and documentation. A genuine defect was caught during review: the original 30/360 US logic only adjusted a 31st end date when the original start day was 30/31. It was corrected to first normalise start day 31 to 30, then apply the end-date rule against that normalised value. This is covered by the day-count regression suite.

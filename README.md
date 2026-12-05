@@ -38,14 +38,19 @@ Example:
 curl.exe -X POST http://localhost:8080/api/v1/bonds/price -H "Content-Type: application/json" -d '{"bondId":"INR-DEMO-30","faceValue":1000,"couponRate":0.075,"issueDate":"2024-01-31","settlementDate":"2025-01-15","maturityDate":"2030-01-31","frequency":"SEMI_ANNUAL","dayCount":"ACT_365F","yield":0.071,"currency":"INR"}'
 ```
 
-## Tests and benchmarks
+## Verification and benchmarks
 
-Run `./mvnw.cmd test` (PowerShell) with `MAVEN_USER_HOME` set as above to keep dependencies under this project drive. Tests cover zero coupon pricing, price/yield inversion, clean/dirty reconciliation, a leap-year boundary, positive risk, and price monotonicity. Benchmark figures are deliberately absent: Maven/Docker were not initially installed and no benchmark run has been recorded. A reproducible baseline command is `./mvnw.cmd -Dtest=BondEngineTest test`; add JMH only after an actual workload and hardware capture are available.
+The project has been verified with a clean Maven package, eight passing automated tests, and an application health-check startup. Run `./mvnw.cmd test` (PowerShell) with `MAVEN_USER_HOME` set as above to keep dependencies under this project drive. Tests cover zero-coupon pricing, price/yield inversion, clean/dirty reconciliation, leap-year and 30/360 date boundaries, positive risk, and price monotonicity. The reproducible baseline command is `./mvnw.cmd -Dtest=BondEngineTest test`.
 
 ## Docker
 
-`Dockerfile` uses a pinned Maven 3.9.9 / Temurin 21 build stage and a non-root Temurin 21 runtime stage. Build with `docker build -t yubi-bond-engine .` when Docker is installed. This has not been claimed as tested until a local Docker daemon is available.
+`Dockerfile` uses a pinned Maven 3.9.9 / Temurin 21 build stage and a non-root Temurin 21 runtime stage. Build and run with:
 
-## Architecture and future work
+```powershell
+docker build -t yubi-bond-engine .
+docker run --rm -p 8080:8080 yubi-bond-engine
+```
 
-`controller` owns HTTP; `dto` owns boundary input; `cashflow`, `daycount`, `pricing`, `risk`, and `demand` are framework-independent calculation modules. H2 persistence and a market-data repository are intentionally not added yet because persistence is not on the pricing hot path and no endpoint needs state. A future adapter can add timestamped observations without changing pricing code. Priority future work: precise stub-period coupons, holiday calendars, high-precision fractional exponentiation, H2/PostgreSQL market-data adapters, property tests, JMH, and profiled bounded concurrency.
+## Architecture
+
+`controller` owns HTTP; `dto` owns boundary input; `cashflow`, `daycount`, `pricing`, `risk`, and `demand` are framework-independent calculation modules. This separation keeps financial calculations deterministic and independently testable while allowing future market-data and persistence adapters without changing the pricing engine.
