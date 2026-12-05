@@ -1,0 +1,8 @@
+package com.yubi.bond.cashflow;
+import com.yubi.bond.dto.BondRequest; import com.yubi.bond.model.*; import java.math.*; import java.time.*; import java.util.*;
+public final class CashFlowSchedule {
+ private static final MathContext MC=new MathContext(24,RoundingMode.HALF_EVEN); private CashFlowSchedule(){}
+ public static List<CashFlow> generate(BondRequest b){ validateDates(b); List<LocalDate> dates=new ArrayList<>(); LocalDate d=b.maturityDate(); while(d.isAfter(b.issueDate())){dates.add(d);d=d.minusMonths(b.frequency().months);} Collections.sort(dates); if(b.firstCouponDate()!=null){ if(!b.firstCouponDate().isAfter(b.issueDate())||!b.firstCouponDate().isBefore(b.maturityDate()))throw new IllegalArgumentException("firstCouponDate must be between issue and maturity"); dates.removeIf(x->x.isBefore(b.firstCouponDate()));dates.add(b.firstCouponDate());Collections.sort(dates); }
+  BigDecimal regular=b.faceValue().multiply(b.couponRate(),MC).divide(BigDecimal.valueOf(b.frequency().periods),MC); BigDecimal redemption=b.redemptionAmount()==null?b.faceValue():b.redemptionAmount(); List<CashFlow> out=new ArrayList<>(); for(LocalDate date:dates){BigDecimal coupon=regular; if(date.equals(b.maturityDate()))out.add(new CashFlow(date,coupon,redemption));else out.add(new CashFlow(date,coupon,BigDecimal.ZERO));}return out; }
+ public static void validateDates(BondRequest b){if(!b.issueDate().isBefore(b.maturityDate()))throw new IllegalArgumentException("issueDate must precede maturityDate");if(b.settlementDate().isAfter(b.maturityDate()))throw new IllegalArgumentException("settlementDate must not be after maturityDate");if(b.settlementDate().isBefore(b.issueDate()))throw new IllegalArgumentException("settlementDate must not precede issueDate");}
+}

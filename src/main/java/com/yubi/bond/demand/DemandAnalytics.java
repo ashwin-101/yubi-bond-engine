@@ -1,0 +1,3 @@
+package com.yubi.bond.demand;
+import com.yubi.bond.dto.DemandRequest; import com.yubi.bond.pricing.BondPricer; import java.math.*;
+public final class DemandAnalytics {private DemandAnalytics(){} public static DemandResult analyze(DemandRequest r){BigDecimal price=BondPricer.price(r.bond()).cleanPrice();BigDecimal ratio=price.divide(r.referencePrice(),new MathContext(24,RoundingMode.HALF_EVEN));BigDecimal quantity=r.referenceDemand().multiply(BigDecimal.valueOf(StrictMath.pow(ratio.doubleValue(),r.elasticity().negate().doubleValue())));return new DemandResult(price,quantity.setScale(8,RoundingMode.HALF_EVEN),r.elasticity(),"Synthetic constant-elasticity estimate; not observed market demand.");}}

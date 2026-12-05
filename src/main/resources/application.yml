@@ -1,0 +1,13 @@
+spring:
+  application:
+    name: yubi-bond-engine
+  mvc:
+    problemdetails:
+      enabled: true
+server:
+  max-http-request-header-size: 16KB
+  tomcat:
+    max-swallow-size: 1MB
+springdoc:
+  swagger-ui:
+    path: /swagger-ui.html
