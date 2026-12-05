@@ -51,9 +51,26 @@ docker build -t yubi-bond-engine .
 docker run --rm -p 8080:8080 yubi-bond-engine
 ```
 
+
 ## Architecture
 
-`controller` owns HTTP; `dto` owns boundary input; `cashflow`, `daycount`, `pricing`, `risk`, and `demand` are framework-independent calculation modules. This separation keeps financial calculations deterministic and independently testable while allowing future market-data and persistence adapters without changing the pricing engine.
+YubiBond Engine follows a modular monolithic architecture built with
+Spring Boot 3 and Java 21. The API layer handles HTTP requests,
+validation, and error responses, while independent calculation
+modules handle cash-flow generation, day-count conventions,
+bond pricing, risk analytics, and demand modelling.
+
+The separation keeps financial calculations deterministic and
+independently testable.
+
+![YubiBond Engine Architecture](architecture.png)
+
+### Architecture principles
+
+- **Separation of concerns:** HTTP handling is isolated from financial calculations.
+- **Deterministic calculations:** Pricing and risk modules use explicit financial assumptions.
+- **Stateless execution:** Calculation modules avoid cross-request state.
+- **Extensibility:** Market-data and persistence adapters can be introduced independently.
 
 ## Project made by
 
